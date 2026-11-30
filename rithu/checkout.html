@@ -95,6 +95,26 @@
 
   <script src="js/main.js"></script>
   <script src="js/menu.js"></script>
+  
+<script>
+document.getElementById("checkoutForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("customerName").value.trim();
+    const mobile = document.getElementById("customerPhone").value.trim();
+    const address = document.getElementById("customerAddress").value.trim();
+
+    console.log("========== ILAI ORDER DETAILS ==========");
+    console.log("Customer Name:", name);
+    console.log("Mobile Number:", mobile);
+    console.log("Delivery Address:", address);
+    console.log("Order Status: Details Submitted Successfully");
+    console.log("========================================");
+
+    alert("Your delivery details have been submitted successfully!");
+});
+</script>
+
 
 </body>
 </html>
