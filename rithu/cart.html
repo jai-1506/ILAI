@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | ILAI - Paati's Kitchen</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+
+ 
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">இ</span>
+    <span class="brand-name">ILAI<small>PAATI'S KITCHEN</small></span>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle"
+    aria-label="Open navigation" aria-expanded="false">☰</button>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="index.html#story">Our story</a>
+    <a href="menu.html">The menu</a>
+    <a href="index.html#promise">Our promise</a>
+    <a class="active" href="cart.html">
+  My cart (<span id="cartCount">0</span>)
+</a>
+  </nav>
+
+  <a class="header-cta" href="menu.html">
+    Explore menu <span>↗</span>
+  </a>
+</header>
+
+
+  <main class="cart-page">
+    <section class="cart-section">
+      <h1>Your Shopping Cart</h1>
+      <p>Freshly prepared with love, just for you.</p>
+
+      <div id="cartItems"></div>
+
+      <div class="cart-total">
+        Total: ₹<span id="cartTotal">0</span>
+      </div>
+
+      <a href="checkout.html" class="checkout-button">
+        Proceed to Checkout
+      </a>
+    </section>
+  </main>
+
+  <script src="js/cart.js"></script>
+</body>
+</html>

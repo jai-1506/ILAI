@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Menu | ILAI – Paati's Kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+  <div class="announcement">A little tradition, thoughtfully delivered <span>✦</span> Open daily, 7 AM – 10 PM</div>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">இ</span><span class="brand-name">ILAI<small>PAATI'S KITCHEN</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    
+<nav class="nav-links" id="navLinks">
+  <a href="index.html">Home</a>
+  <a href="index.html#story">Our story</a>
+  <a class="active" href="menu.html">The menu</a>
+  <a href="index.html#promise">Our promise</a>
+  <a href="cart.html">My cart</a>
+</nav>
+<a class="header-cta" href="cart.html">View cart <span>↗</span></a>
+  </header>
+
+  <main class="menu-page">
+    <section class="menu-hero">
+      <p class="eyebrow">FROM PAATI'S RECIPE BOOK</p>
+      <h1>A table full of<br><em>familiar favourites.</em></h1>
+      <p>Explore the flavours of home. Every dish comes with a clear breakdown of what is included, so you know what to expect before it reaches your door.</p>
+      <div class="menu-hero-note"><span>✳</span> Made thoughtfully. Listed transparently.</div>
+    </section>
+
+    <section class="menu-catalog">
+      <div class="catalog-top">
+        <div><p class="eyebrow">THE ILAI MENU</p><h2>Find your <em>comfort.</em></h2></div>
+        <label class="search-box"><span>⌕</span><input id="menuSearch" type="search" placeholder="Search dishes..." aria-label="Search dishes"></label>
+      </div>
+      
+        
+<div class="category-row" id="categoryFilters">
+  <button class="category-btn active" data-category="All">All dishes</button>
+  <button class="category-btn" data-category="Breakfast">Tiffin</button>
+  <button class="category-btn" data-category="Lunch">Lunch</button>
+  <button class="category-btn" data-category="Dinner">Dinner</button>
+  <button class="category-btn" data-category="Snacks">Snacks</button>
+  <button class="category-btn" data-category="Drinks">Drinks</button>
+  <button class="category-btn active" data-type="All">All types</button>
+  <button class="category-btn" data-type="Veg">🟢 Veg</button>
+  <button class="category-btn" data-type="Non-Veg">🔴 Non-Veg</button>
+</div>
+
+      <div class="menu-result-line"><span id="resultCount">6 dishes</span><span>SELECT A DISH TO SEE WHAT'S INCLUDED</span></div>
+      <div class="menu-grid" id="menuGrid"></div>
+      <!-- =====================================
+     ILAI SHOPPING CART
+===================================== -->
+
+<section class="cart-section" id="cartSection">
+  <div class="cart-heading">
+    <p class="eyebrow">YOUR SELECTION</p>
+    <h2>Your <em>shopping basket.</em></h2>
+  </div>
+
+  <div id="cartItems">
+    <p class="empty-cart">Your basket is waiting for something delicious!</p>
+  </div>
+
+  <div class="cart-total">
+    <span>Total Amount</span>
+    <strong id="cartTotal">₹0</strong>
+  </div>
+</section><!-- =====================================
+     CUSTOMER CHECKOUT
+===================================== -->
+
+<section class="checkout-section" id="checkoutSection">
+
+  <div class="checkout-heading">
+    <p class="eyebrow">ALMOST READY</p>
+    <h2>Let's get it <em>delivered.</em></h2>
+    <p>Share your details so Paati's kitchen knows where to send your food.</p>
+  </div>
+
+  <form id="checkoutForm">
+
+    <label>
+      Your Name
+      <input type="text" id="customerName" placeholder="Enter your name" required>
+    </label>
+
+    <label>
+      Mobile Number
+      <input type="tel" id="customerPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+    </label>
+
+    <label>
+      Delivery Address
+      <textarea id="customerAddress" placeholder="House number, street, area, city and pincode" required></textarea>
+    </label>
+
+    <button type="submit" class="checkout-button">
+      Place Order on WhatsApp ↗
+    </button>
+
+  </form>
+</section>
+      <p class="prototype-note">Menu, portions and prices are illustrative prototype data. Food photographs are visual references and must be replaced with verified photographs of the actual dishes before real-world use.</p>
+    </section>
+
+    <section class="paati-note">
+      <div class="paati-note-mark">இ</div>
+      <div><p class="eyebrow">A NOTE FROM PAATI</p><h2>Good food should come<br><em>with no surprises.</em></h2><p>That's why we tell you what's in the box before you order. The little details matter — from the number of idlis to the chutneys on the side.</p></div>
+    </section>
+  </main>
+
+  <div class="dish-modal" id="dishModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="dish-dialog" role="dialog" aria-modal="true" aria-labelledby="modalDishName">
+      <button class="modal-close" id="modalClose" aria-label="Close dish details">×</button>
+      <div class="modal-photo" id="modalPhoto"></div>
+      <div class="modal-content">
+        <p class="eyebrow">THE DETAILS, SERVED CLEARLY</p>
+        <div class="modal-title-row"><div><h2 id="modalDishName"></h2><p id="modalDescription"></p></div><strong id="modalPrice"></strong></div>
+        <div class="modal-tags" id="modalTags"></div>
+        <h3 class="included-title">Exactly what comes in your order</h3>
+        <div class="included-list" id="includedList"></div>
+        <div class="packaging-box"><span>PACKAGING NOTE</span><p id="packagingNote"></p></div>
+        <p class="allergen-note" id="allergenNote"></p>
+        <button class="button button-dark modal-done" id="modalDone">Back to the menu</button>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark">இ</span><span class="brand-name">ILAI<small>PAATI'S KITCHEN</small></span></a>
+    <p>Rooted in tradition. Served with refinement.</p><span>© 2026 ILAI. Fictional brand prototype.</span>
+  </footer>
+  <script src="js/main.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>
