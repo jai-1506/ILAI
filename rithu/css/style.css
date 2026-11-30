@@ -137,3 +137,49 @@ a { color: inherit; text-decoration: none; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* FIX REMOVE BUTTON OVERLAPPING */
+
+#cartItems .cart-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+#cartItems .cart-controls .quantity-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    flex-shrink: 0;
+    border: 1px solid var(--green);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--green);
+}
+
+#cartItems .cart-controls .quantity {
+    min-width: 18px;
+    text-align: center;
+}
+
+#cartItems .cart-controls .remove-btn {
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    padding: 8px 0 !important;
+    margin: 0 0 0 8px !important;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    color: var(--green);
+    font-size: 16px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+#cartItems .cart-controls .remove-btn:hover {
+    color: #b33a3a;
+}
